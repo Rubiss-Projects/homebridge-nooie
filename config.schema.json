@@ -1,0 +1,28 @@
+{
+  "pluginAlias": "Nooie",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string", "default": "Nooie" },
+      "devices": {
+        "type": "array",
+        "title": "Smart plugs",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "title": "Outlet name", "minLength": 1 },
+            "id": { "type": "string", "title": "Tuya device ID", "minLength": 1 },
+            "host": { "type": "string", "title": "Plug LAN address", "minLength": 1 },
+            "localKey": { "type": "string", "title": "Tuya local key", "format": "password", "minLength": 16, "maxLength": 16 },
+            "version": { "type": "string", "title": "Tuya protocol version", "enum": ["3.1", "3.2", "3.3", "3.4", "3.5"] },
+            "switchDps": { "type": "integer", "title": "Switch data point", "minimum": 1, "default": 1 }
+          },
+          "required": ["name", "id", "host", "localKey", "version"]
+        }
+      }
+    },
+    "required": ["devices"]
+  }
+}
