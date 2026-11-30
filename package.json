@@ -1,0 +1,50 @@
+{
+  "name": "homebridge-nooie",
+  "version": "0.1.0",
+  "description": "Control Nooie smart plugs with Homebridge",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "config.schema.json",
+    "assets",
+    "homebridge-ui"
+  ],
+  "keywords": [
+    "homebridge-plugin"
+  ],
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": ">=2.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build",
+    "check:package": "npm run build && node scripts/check-package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "homebridge": "2.5.0",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "author": "Ben Lawson",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rubiss-Projects/homebridge-nooie.git"
+  },
+  "homepage": "https://github.com/Rubiss-Projects/homebridge-nooie#readme",
+  "bugs": {
+    "url": "https://github.com/Rubiss-Projects/homebridge-nooie/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@homebridge/plugin-ui-utils": "2.3.0",
+    "tuyapi": "7.7.1"
+  }
+}
