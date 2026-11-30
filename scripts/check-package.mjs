@@ -15,8 +15,8 @@ try {
   const pkg = JSON.parse(await readFile('package.json','utf8'));
   const [packed] = JSON.parse(run('npm',['pack','--json','--ignore-scripts','--pack-destination',directory],process.cwd()));
   const paths = packed.files.map(file=>file.path);
-  for(const required of ['dist/index.js','dist/client.js','config.schema.json','LICENSE','assets/icon.svg']) assert.ok(paths.includes(required),`Missing ${required}`);
-  for(const file of paths) assert.ok(/^(dist\/|assets\/|package\.json$|config\.schema\.json$|README\.md$|LICENSE$)/.test(file),`Unexpected published file: ${file}`);
+  for(const required of ['dist/index.js','dist/client.js','homebridge-ui/discovery.js','homebridge-ui/server.js','homebridge-ui/public/index.html','homebridge-ui/public/setup.js','homebridge-ui/public/config.js','config.schema.json','LICENSE','assets/icon.svg']) assert.ok(paths.includes(required),`Missing ${required}`);
+  for(const file of paths) assert.ok(/^(dist\/|homebridge-ui\/|assets\/|package\.json$|config\.schema\.json$|README\.md$|LICENSE$)/.test(file),`Unexpected published file: ${file}`);
   run('npm',['install','--prefix',directory,'--ignore-scripts','--omit=dev','--no-audit','--no-fund',join(directory,packed.filename)],process.cwd());
   const installed = resolve(directory,'node_modules',pkg.name);
   let registration;

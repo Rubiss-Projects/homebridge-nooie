@@ -4,7 +4,9 @@ Expose Tuya-compatible Nooie smart plugs as HomeKit outlets through Homebridge. 
 
 ## Configuration
 
-In Homebridge UI, open the Nooie plugin settings and add one entry for each plug. Enter the outlet name, Tuya device ID, local key, LAN address and Tuya protocol version. The switch data point defaults to 1. Reserve each plug's IP address in your router so Homebridge can reach it after a restart.
+In Homebridge UI, open the Nooie plugin settings and choose **Discover LAN plugs**. Select each plug you recognize by its ID and LAN address. Discovery fills its ID, address and protocol version. Add a name and its local key, then save. Updating an existing plug keeps its name, key and switch data point. Tuya advertisements can also come from other device types.
+
+For manual setup, add one entry for each plug. Enter the outlet name, Tuya device ID, local key, LAN address and Tuya protocol version. The switch data point defaults to 1. Reserve each plug's IP address in your router so Homebridge can reach it after a restart.
 
 Use the local key issued for the plug's current pairing. Re-pairing can change that key. Treat Homebridge configuration backups as credentials.
 
